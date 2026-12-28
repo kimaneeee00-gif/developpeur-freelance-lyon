@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kimaneeee00-gif.github.io/developpeur-freelance-lyon/sitemap.xml
