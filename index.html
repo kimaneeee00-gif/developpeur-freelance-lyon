@@ -13,6 +13,9 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:image" content="https://kimaneeee00-gif.github.io/developpeur-freelance-lyon/presentation-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -22,101 +25,142 @@
     "url": "https://kimaneeee00-gif.github.io/developpeur-freelance-lyon/",
     "image": "https://kimaneeee00-gif.github.io/developpeur-freelance-lyon/presentation-image.png",
     "sameAs": ["https://www.linkedin.com/in/kiema-imane"],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Lyon",
-      "addressCountry": "FR"
-    },
-    "affiliation": {
-      "@type": "EducationalOrganization",
-      "name": "SUPINFO Lyon"
-    }
+    "address": { "@type": "PostalAddress", "addressLocality": "Lyon", "addressCountry": "FR" },
+    "affiliation": { "@type": "EducationalOrganization", "name": "SUPINFO Lyon" }
   }
   </script>
   <style>
-    body { margin: 0; background: #fffafa; color: #33232b; font: 1.08rem/1.75 Georgia, "Times New Roman", serif; }
-    .page { max-width: 720px; margin: 0 auto; padding: 32px 24px 72px; }
-    h1, h2, h3 { color: #6d2746; font-weight: normal; line-height: 1.25; }
-    h1 { font-size: 2.5rem; margin: 56px 0 18px; }
-    h2 { margin-top: 52px; padding-bottom: 8px; border-bottom: 1px solid #e6b8c4; font-size: 1.55rem; }
-    h3 { margin: 28px 0 6px; font-style: italic; font-size: 1.2rem; }
-    li { margin-bottom: 8px; }
-    a { color: #9b3960; text-underline-offset: 4px; }
+    :root { --bg: #fffaf8; --soft: #fdf0f3; --primary: #6d2746; --accent: #b88a44; --text: #2c1e24; --muted: #6c5660; --border: #edd7dd; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: radial-gradient(circle at 90% 0%, #fae8ed 0%, transparent 40%), var(--bg); color: var(--text); font: 1rem/1.7 "Plus Jakarta Sans", system-ui, sans-serif; }
+    .page { max-width: 920px; margin: 0 auto; padding: 24px 24px 72px; }
+    header { position: sticky; top: 14px; z-index: 10; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 22px; background: rgba(255,250,248,.92); border: 1px solid var(--border); border-radius: 999px; }
     nav { display: flex; flex-wrap: wrap; gap: 18px; }
-    .bouton { display: inline-block; margin-top: 8px; padding: 8px 24px; border-radius: 5px; background: #6d2746; color: #fff; text-decoration: none; }
-    .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .case { background: #fdf2f5; padding: 18px; border-radius: 4px; }
-    .case h3 { margin-top: 0; }
-    .case p { margin: 0; }
-    footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid #e6b8c4; font-size: .95rem; color: #745b66; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .92rem; }
+    nav a:hover { color: var(--primary); }
+    h1, h2, h3, .logo { font-family: "Cormorant Garamond", Georgia, serif; color: var(--primary); line-height: 1.18; font-weight: 700; margin: 0; }
+    .logo { font-size: 1.35rem; text-decoration: none; }
+    .hero { max-width: 720px; margin: 0 auto; padding: 72px 0 40px; text-align: center; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 20px; }
+    .hero p { color: var(--muted); font-size: 1.08rem; }
+    .badge, .tag { display: inline-block; border-radius: 999px; background: var(--soft); color: var(--primary); font-weight: 600; }
+    .badge { padding: 6px 14px; margin-bottom: 18px; font-size: .82rem; text-transform: uppercase; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .bouton { padding: 12px 28px; border-radius: 999px; border: 1px solid var(--primary); background: var(--primary); color: #fff; font-weight: 600; text-decoration: none; }
+    .bouton.clair { background: #fff; color: var(--primary); }
+    section { margin-top: 64px; scroll-margin-top: 110px; }
+    h2 { font-size: 2.1rem; margin-bottom: 24px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .carte { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 12px 32px rgba(109,39,70,.08); }
+    .carte h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .carte p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .carte:hover { border-color: var(--accent); }
+    .tag { margin: 14px 4px 0 0; padding: 4px 10px; font-size: .75rem; }
+    .faq { margin-bottom: 12px; }
+    .contact { background: linear-gradient(135deg, #6d2746, #4b172e); color: #fff; border-radius: 20px; padding: 40px 28px; text-align: center; }
+    .contact h2 { color: #fff; border: 0; padding: 0; margin-bottom: 12px; }
+    .contact p { margin: 0 0 26px; }
+    .contact .bouton { background: #fff; color: var(--primary); }
+    footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); font-size: .95rem; color: var(--muted); text-align: center; }
+    @media (max-width: 640px) { header { position: static; border-radius: 16px; justify-content: center; } .hero { padding-top: 48px; } }
   </style>
 </head>
 <body>
   <div class="page">
 
-    <nav aria-label="Navigation">
-      <a href="#competences">Compétences</a>
-      <a href="#projets">Projets</a>
-      <a href="#ressources-seo">Ressources SEO</a>
-      <a href="#lyon">Lyon</a>
-      <a href="#questions">Questions</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <header>
+      <a class="logo" href="#">Imane Kiema</a>
+      <nav aria-label="Navigation">
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#ressources-seo">Ressources SEO</a>
+        <a href="#questions">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
     <main>
-      <h1>Développeur freelance Lyon</h1>
-      <p>Bonjour, je suis Imane Kiema, étudiante en 2e année à SUPINFO Lyon. Vous trouverez ici mes projets en développement web et en bases de données, ainsi que ce que j’apprends en cybersécurité.</p>
-      <p>Pour moi, un bon développeur freelance à Lyon écrit un code lisible, soigne l’affichage sur téléphone et protège les accès.</p>
-      <a class="bouton" href="#contact">Me contacter</a>
-
-      <h2 id="competences">Mes compétences</h2>
-      <ul>
-        <li><strong>Pages web :</strong> HTML, CSS, affichage mobile et bases du référencement naturel.</li>
-        <li><strong>Applications et API :</strong> Node.js, TypeScript ou PHP, gestion des rôles et formulaires.</li>
-        <li><strong>Bases de données :</strong> modélisation et requêtes SQL sous MySQL ou SQL Server.</li>
-        <li><strong>Systèmes et sécurité :</strong> permissions et administration sous Linux ou Windows Server.</li>
-      </ul>
-
-      <h2 id="projets">Mes projets récents</h2>
-      <div class="cases">
-        <div class="case">
-          <h3>ICS Secure : back-end et gestion des accès</h3>
-          <p>Pendant mon stage, j’ai travaillé avec Node.js, TypeScript, Sequelize et MySQL sur les rôles, les permissions et la journalisation, pour que les actions restent traçables.</p>
-        </div>
-        <div class="case">
-          <h3>SupCount : une base MySQL à repenser</h3>
-          <p>Un projet d’école autour d’une application de partage de dépenses de groupe. Il fallait revoir la base de données, de la modélisation jusqu’aux droits des utilisateurs.</p>
-        </div>
-        <div class="case">
-          <h3>Systèmes et réseaux</h3>
-          <p>J’ai aussi travaillé sur une infrastructure Windows Server multi-sites et sur la surveillance d’un environnement virtualisé avec VMware et PowerShell.</p>
+      <div class="hero">
+        <span class="badge">Portfolio • SUPINFO Lyon</span>
+        <h1>Développeur freelance Lyon</h1>
+        <p>Bonjour, je suis Imane Kiema, étudiante en 2e année à SUPINFO Lyon. Je conçois des sites web, travaille sur des bases de données et explore la cybersécurité.</p>
+        <p>Pour moi, un bon développeur freelance à Lyon écrit un code lisible, soigne l’affichage mobile et protège les accès dès la conception.</p>
+        <div class="actions">
+          <a class="bouton" href="#contact">Me contacter</a>
+          <a class="bouton clair" href="#projets">Voir mes projets</a>
         </div>
       </div>
 
-      <h2 id="ressources-seo">Ressources SEO</h2>
-      <p>Ce que je garde en tête sur ce challenge :</p>
-      <ul>
-        <li><strong>Titres et sujet :</strong> garder le même cap entre le titre de la page, le texte et les infos structurées, sans forcer.</li>
-        <li><strong>Mise en ligne :</strong> vérifier que Google peut lire la page, le sitemap et les liens avant de chercher du volume.</li>
-        <li><strong>Suivi :</strong> regarder l’évolution dans Search Console sur plusieurs semaines plutôt que de tout changer chaque jour.</li>
-      </ul>
+      <section id="competences">
+        <h2>Mes compétences</h2>
+        <div class="grille">
+          <div class="carte"><h3>Pages web</h3><p>HTML5, CSS3, affichage mobile et bases du référencement naturel.</p></div>
+          <div class="carte"><h3>Applications et API</h3><p>Node.js, TypeScript ou PHP, gestion des rôles et formulaires.</p></div>
+          <div class="carte"><h3>Bases de données</h3><p>Modélisation et requêtes SQL sous MySQL ou SQL Server.</p></div>
+          <div class="carte"><h3>Systèmes et sécurité</h3><p>Permissions et administration sous Linux ou Windows Server.</p></div>
+        </div>
+      </section>
 
-      <h2 id="lyon">Lyon et à distance</h2>
-      <p>J’étudie à Lyon et je peux échanger en visio avec des personnes partout en France.</p>
+      <section id="projets">
+        <h2>Mes projets récents</h2>
+        <div class="grille">
+          <article class="carte">
+            <h3>ICS Secure : back-end et accès</h3>
+            <p>Pendant mon stage, j’ai travaillé sur les rôles, les permissions et la journalisation pour que les actions restent traçables.</p>
+            <span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">MySQL</span>
+          </article>
+          <article class="carte">
+            <h3>SupCount : base MySQL</h3>
+            <p>Projet d’école autour du partage de dépenses de groupe : refonte de la base, de la modélisation aux droits utilisateurs.</p>
+            <span class="tag">SQL</span><span class="tag">Modélisation</span>
+          </article>
+          <article class="carte">
+            <h3>Systèmes et réseaux</h3>
+            <p>Infrastructure Windows Server multi-sites et supervision d’un environnement virtualisé.</p>
+            <span class="tag">Windows Server</span><span class="tag">VMware</span><span class="tag">PowerShell</span>
+          </article>
+        </div>
+      </section>
 
-      <h2 id="questions">Questions fréquentes</h2>
+      <section id="ressources-seo">
+        <h2>Ressources SEO</h2>
+        <p>Ce que je garde en tête sur ce challenge :</p>
+        <div class="grille">
+          <div class="carte"><h3>Titres et sujet</h3><p>Garder le même cap entre le titre de la page, le texte et les infos structurées, sans forcer.</p></div>
+          <div class="carte"><h3>Mise en ligne</h3><p>Vérifier que Google peut lire la page, le sitemap et les liens avant de chercher du volume.</p></div>
+          <div class="carte"><h3>Suivi</h3><p>Regarder l’évolution dans Search Console sur plusieurs semaines plutôt que de tout changer chaque jour.</p></div>
+        </div>
+      </section>
 
-      <h3>Comment préparer un premier échange avec un développeur freelance Lyon ?</h3>
-      <p>Notez ce qui existe déjà, ce qui bloque, le public visé et la date limite.</p>
+      <section id="lyon">
+        <h2>Lyon et à distance</h2>
+        <p>Basée à Lyon pour mes études à SUPINFO, je peux échanger en visio partout en France.</p>
+      </section>
 
-      <h3>Faut-il forcément utiliser WordPress ?</h3>
-      <p>Non. Une page de présentation peut très bien être un site statique. WordPress est pratique quand on publie souvent et qu’on veut une interface d’administration.</p>
+      <section id="questions">
+        <h2>Questions fréquentes</h2>
+        <div class="carte faq">
+          <h3>Comment préparer un premier échange avec un développeur freelance Lyon ?</h3>
+          <p>Notez ce qui existe déjà, ce qui bloque, le public visé et la date limite.</p>
+        </div>
+        <div class="carte faq">
+          <h3>Faut-il forcément utiliser WordPress ?</h3>
+          <p>Non. Une page de présentation peut très bien être un site statique. WordPress est utile quand on publie souvent.</p>
+        </div>
+        <div class="carte faq">
+          <h3>Que préparer avant de lancer un site ?</h3>
+          <p>Quelques sites que vous appréciez, un résumé de votre activité et l’accès à votre nom de domaine.</p>
+        </div>
+      </section>
 
-      <h3>Que préparer avant de lancer un site ?</h3>
-      <p>Quelques sites que vous trouvez agréables, vos coordonnées, un résumé de votre activité et l’accès à votre nom de domaine.</p>
-
-      <h2 id="contact">Contact</h2>
-      <p>Pour un premier échange ou un message direct : <a href="https://www.linkedin.com/in/kiema-imane">profil LinkedIn d’Imane Kiema</a>.</p>
+      <section id="contact">
+        <div class="contact">
+          <h2>Discutons de votre projet</h2>
+          <p>Pour un premier échange ou un message direct :</p>
+          <a class="bouton" href="https://www.linkedin.com/in/kiema-imane">Voir mon profil LinkedIn</a>
+        </div>
+      </section>
     </main>
 
     <footer>Imane Kiema, Lyon</footer>
